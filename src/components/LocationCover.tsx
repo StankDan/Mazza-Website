@@ -14,6 +14,8 @@ interface LocationCoverProps {
   ratio?: string;
   rounded?: number;
   placeholderVariant?: PlaceholderVariant;
+  /** Redni broj fotografije (od 1); podrazumevano prva. */
+  photoIndex?: number;
 }
 
 export default function LocationCover({
@@ -22,9 +24,11 @@ export default function LocationCover({
   ratio = '16 / 10',
   rounded = 16,
   placeholderVariant = 'house',
+  photoIndex = 1,
 }: LocationCoverProps) {
   const { t } = useI18n();
-  const photo = photosFor(locationId)[0];
+  const photos = photosFor(locationId);
+  const photo = photos[photoIndex - 1] ?? photos[0];
 
   if (!photo) {
     return (

@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SITE_URL = 'https://www.vrticmazza.rs';
+const SITE_URL = 'https://vrticmazza.rs';
 
 function readObjectLiteral(source, marker) {
   const start = source.indexOf(marker);

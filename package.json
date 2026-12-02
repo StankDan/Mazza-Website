@@ -2,7 +2,7 @@
   "name": "mazza-website",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://www.vrticmazza.rs",
+  "homepage": "https://vrticmazza.rs",
   "dependencies": {
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.5",
@@ -20,12 +20,14 @@
     "@types/node": "^20.14.9",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
+    "puppeteer": "^24.43.1",
     "sharp": "^0.35.4",
     "typescript": "^4.9.5"
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "npm run sitemap && react-scripts build",
+    "build": "npm run sitemap && react-scripts build && npm run prerender",
+    "prerender": "node scripts/prerender.js",
     "test": "react-scripts test",
     "sitemap": "node scripts/generate-sitemap.js",
     "eject": "react-scripts eject",

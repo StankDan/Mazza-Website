@@ -22,6 +22,9 @@ export default function SplashScreen({ founded, siteName, onFinish }: SplashScre
   const [mounted, setMounted] = useState(true);
 
   useEffect(() => {
+    // Pri pre-renderingu (scripts/prerender.js) ekran ostaje u snimku stranice.
+    if (window.__PRERENDER__) return undefined;
+
     const hide = window.setTimeout(() => {
       setVisible(false);
       onFinish();

@@ -1,10 +1,47 @@
+# /program je i stranica (program.html) i folder (program/vrticke-grupe.html).
+# Apache bi sam dodao "/" na kraj adrese foldera (/program -> /program/), a
+# pravilo nize ga brise (/program/ -> /program) - beskonacno preusmeravanje.
+# Zato je automatsko dodavanje "/" iskljuceno, a prikaz sadrzaja foldera zabranjen.
+DirectorySlash Off
+Options -Indexes
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # AutoSSL obnova sertifikata - ne preusmeravati
+  RewriteRule ^\.well-known/ - [L]
+
+  # Jedina prava adresa sajta je https://vrticmazza.rs (bez www). Ostali
+  # domeni trajno (301) vode na nju, uz istu putanju, da Google i AI
+  # pretrazivaci vide samo jednu adresu za svaku stranicu.
+  RewriteCond %{HTTP_HOST} ^www\.vrticmazza\.rs$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^(www\.)?vrticmazza\.edu\.rs$ [NC]
+  RewriteRule ^ https://vrticmazza.rs%{REQUEST_URI} [R=301,L]
+
+  # http -> https
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP_HOST} ^vrticmazza\.rs$ [NC]
+  RewriteRule ^ https://vrticmazza.rs%{REQUEST_URI} [R=301,L]
+
+  # Stare adrese (isto kao u public/_redirects)
+  RewriteRule ^kutak-za-roditelje/obrazac-za-upis-deteta/?$ /upis [R=301,L]
+
+  # Jedna adresa po stranici: /upis/ -> /upis
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteCond %{DOCUMENT_ROOT}/%1.html -f
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Stranice su unapred snimljene (scripts/prerender.js): /upis -> upis.html,
+  # /program/vrticke-grupe -> program/vrticke-grupe.html
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
   # Postojeci fajlovi i folderi se serviraju direktno
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
-  # Sve ostale adrese otvara React aplikacija
-  RewriteRule ^ index.html [L]
 </IfModule>
+
+# Nepostojece adrese vracaju pravu 404 gresku sa stranicom sajta
+ErrorDocument 404 /404.html

@@ -9,8 +9,9 @@ pripremljen za SEO/AEO za tržište Srbije, posebno za Niš.
 npm install
 npm start          # razvojni server na http://localhost:3000
 npm test           # dimni testovi (renderovanje stranica, kontakt linkovi, podnožje)
-npm run build      # produkcijska verzija (pre build-a generiše sitemap.xml)
+npm run build      # produkcijska verzija: sitemap.xml + build + pre-rendering
 npm run sitemap    # samo ponovno generisanje public/sitemap.xml
+npm run prerender  # samo ponovno snimanje stranica (posle build-a)
 npm run slike      # priprema fotografija vrtića (posle dodavanja novih)
 npm run galerija   # priprema fotografija za stranicu „Galerija"
 ```
@@ -26,6 +27,7 @@ public/
   index.html            osnovni HTML (meta oznake postavlja aplikacija)
   robots.txt            + sitemap.xml (generiše se skriptom)
   _redirects, .htaccess  da sve adrese otvara React aplikacija
+  upitnik.php           šalje odgovore iz upitnika e-mailom (radi samo na Yunet-u)
 scripts/
   generate-sitemap.js           pravi sitemap.xml iz src/routes.ts
   prepare-gallery.js            priprema fotografije za stranicu „Galerija"
@@ -83,19 +85,38 @@ src/
 
 ## Upitnik za roditelje (slanje na e-mail)
 
-Upitnik na `/kutak-za-roditelje/upitnik-za-roditelje` je anoniman i šalje se
-preko **Netlify Forms** (forma `upitnik-za-roditelje`), bez servera i bez ključeva u kodu.
+Upitnik na `/kutak-za-roditelje/upitnik-za-roditelje` je anoniman. Kad se pošalje,
+aplikacija šalje pitanja i odgovore skriptu `public/upitnik.php`, a skripta ih
+PHP funkcijom `mail()` šalje na **office@vrticmazza.rs** (pošiljalac je
+info@vrticmazza.rs). Adrese se menjaju na vrhu `upitnik.php`.
 
-1. Netlify → sajt → **Forms** → *Enable form detection* (jednom), pa ponovo objaviti sajt.
-2. **Site configuration → Notifications → Emails and webhooks → Form submission
-   notifications → Add notification → Email notification**, forma
-   `upitnik-za-roditelje`, upisati e-mail na koji stižu odgovori (prvo testni,
-   kasnije pravi — menja se samo tu, kod se ne dira).
-3. Svi odgovori se vide i u Netlify panelu (**Forms**), i mogu se izvesti u CSV.
+- Radi samo na hostingu sa PHP-om (Yunet). Na Netlify-u i lokalno (`npm start`)
+  slanje ne radi i prikazuje se poruka o grešci.
+- Posle prve objave na Yunet-u popuniti upitnik jednom i proveriti da je mejl
+  stigao na office@ (i da nije u spamu).
 
-Pitanja su u `survey` u `src/i18n/sr.ts`. Ako se doda pitanje ili promeni `name`,
-isto polje treba dodati i u skrivenu formu u `public/index.html` (test to proverava).
-Na lokalnom serveru (`npm start`) slanje ne radi — samo na Netlify-u.
+Pitanja su u `survey` u `src/i18n/sr.ts`. Novo pitanje se automatski šalje u mejlu, skriptu ne treba menjati.
+
+## Domeni i preusmeravanje
+
+Jedina prava adresa sajta je **https://vrticmazza.rs** (bez www). Ona stoji u
+canonical oznakama, JSON-LD-u, `sitemap.xml`, `robots.txt` i `llms.txt`.
+
+`public/.htaccess` (Yunet) trajno (301) preusmerava na nju, uz istu putanju:
+
+- `www.vrticmazza.rs` → `vrticmazza.rs`
+- `vrticmazza.edu.rs` i `www.vrticmazza.edu.rs` → `vrticmazza.rs`
+- `http://` → `https://`
+
+Da bi to radilo, na Yunet-u (cPanel):
+
+1. `vrticmazza.edu.rs` dodati kao **alias (parked domain)** glavnog domena, da
+   pokazuje na isti folder sa sajtom. DNS oba domena mora da vodi na Yunet.
+2. **SSL sertifikat** (AutoSSL / Let's Encrypt) mora da pokrije sva četiri imena:
+   `vrticmazza.rs`, `www.vrticmazza.rs`, `vrticmazza.edu.rs`, `www.vrticmazza.edu.rs`.
+   Bez toga `https://vrticmazza.edu.rs` prikazuje upozorenje pre preusmeravanja.
+3. U Google Search Console dodati `vrticmazza.rs` (Domain property) i poslati
+   `https://vrticmazza.rs/sitemap.xml`.
 
 ## SEO i AEO
 
@@ -110,44 +131,53 @@ Na lokalnom serveru (`npm start`) slanje ne radi — samo na Netlify-u.
 - Lokalni signali za Niš: `geo.region RS-NIS`, koordinate objekata, adrese i
   telefoni u JSON-LD i u podnožju svake stranice.
 
-## Sakrivanje sajta od pretraživača
+## Pretraživači i AI botovi
 
-Sajt je **trenutno sakriven** — ne sme da se pojavi u Google-u ni drugim
-pretraživačima. To je namešteno na četiri mesta:
+Sajt je **otvoren** za Google, ostale pretraživače i AI botove (GPTBot,
+ClaudeBot, PerplexityBot, Google-Extended…):
 
 | Gde | Šta stoji sada |
 | --- | --- |
-| `src/data/site.ts` | `ALLOW_INDEXING = false` → svaka stranica šalje `noindex, nofollow` |
-| `public/index.html` | `<meta name="robots" content="noindex, nofollow" />` |
-| `public/robots.txt` | `User-agent: *` + `Disallow: /` |
-| `netlify.toml` | zaglavlje `X-Robots-Tag: noindex, nofollow` (pokriva i PDF-ove i slike) |
+| `src/data/site.ts` | `ALLOW_INDEXING = true` → svaka stranica šalje `index, follow` |
+| `public/robots.txt` | `Allow: /` za sve + izričito za AI botove, uz adresu `sitemap.xml` |
+| `public/llms.txt` | sažetak sajta za AI asistente |
 
-**Kada sajt bude spreman za objavu**, sve četiri stavke treba promeniti:
+Ako bi sajt ponovo trebalo sakriti: u `src/data/site.ts` upisati
+`ALLOW_INDEXING = false`, u `public/robots.txt` staviti `User-agent: *` +
+`Disallow: /`, a u `netlify.toml` dodati zaglavlje
+`X-Robots-Tag = "noindex, nofollow"` za `/*` (pokriva i PDF-ove i slike).
 
-1. `src/data/site.ts` → `export const ALLOW_INDEXING = true;`
-2. `public/index.html` → obrisati liniju sa `<meta name="robots" ...>`
-3. `netlify.toml` → obrisati blok sa `X-Robots-Tag`
-4. `public/robots.txt` → zameniti sadržaj sa:
-
-```
-User-agent: *
-Allow: /
-
-Sitemap: https://www.vrticmazza.rs/sitemap.xml
-```
-
-Zatim `npm run build` i novi deploy. Ako je sajt već bio javan, u Google Search
-Console-u zatražiti ponovno indeksiranje.
+Posle objave prijaviti sajt i `sitemap.xml` u Google Search Console i Bing
+Webmaster Tools.
 
 ### Preporuka pre objave
 
 1. U `src/data/site.ts` proveriti `SITE_URL` (može i preko `REACT_APP_SITE_URL`
    u `netlify.toml`, korisno dok se testira na `*.netlify.app` adresi).
 2. Napraviti Google Business Profile za sva tri objekta i povezati ih sa sajtom.
-3. Pošto je ovo Create React App (sadržaj se iscrtava u pregledaču), `build/index.html`
-   nema teksta. Google izvršava JavaScript, ali GPTBot, ClaudeBot i PerplexityBot
-   uglavnom ne — pa za pojavljivanje u AI odgovorima treba pre-rendering (statički
-   HTML po stranici) ili prelazak na Next.js.
+
+### Pre-rendering (statički HTML po stranici)
+
+Google izvršava JavaScript, ali GPTBot, ClaudeBot, PerplexityBot i većina drugih
+AI botova ne. Zato `npm run build` na kraju pokreće `scripts/prerender.js`: on u
+headless Chrome-u (paket `puppeteer`) otvara svaku stranicu iz `src/routes.ts` i
+snima gotov HTML — tekst, naslov, opis, canonical, JSON-LD i stilove:
+
+- `/` → `build/index.html`, `/upis` → `build/upis.html`,
+  `/program/vrticke-grupe` → `build/program/vrticke-grupe.html`
+- nepostojeća adresa → `build/404.html` (vraća se sa pravom 404 greškom)
+
+Posetilac odmah vidi uvodni ekran i stranicu, a React zatim preuzima kao i ranije.
+Nova stranica dodata u `src/routes.ts` se snima automatski.
+
+Kako hosting pronalazi snimke:
+
+- **Yunet (Apache)** — `public/.htaccess`: `/upis` služi `upis.html`, `/upis/`
+  se preusmerava (301) na `/upis`, a nepoznata adresa dobija `404.html`.
+- **Netlify** — sam služi `upis.html` za `/upis` i `404.html` za nepoznate adrese.
+
+Na Yunet uvek slati ceo sadržaj foldera `build/` (sa `.htaccess` i svim `.html`
+fajlovima i podfolderima).
 
 ## Uvodni ekran
 

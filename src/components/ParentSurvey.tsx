@@ -1,7 +1,6 @@
-// Anonimni online upitnik za roditelje. Odgovori se salju preko Netlify Forms
-// (forma SURVEY_FORM_NAME), a Netlify ih prosledjuje na e-mail koji se podesava
-// u Netlify panelu (vidi README). Skrivena kopija forme stoji u
-// public/index.html - po njoj Netlify prepoznaje polja pri objavljivanju.
+// Anonimni online upitnik za roditelje. Odgovori (pitanje + odgovor) se salju
+// kao JSON skriptu public/upitnik.php, koji ih na hostingu salje e-mailom na
+// office@vrticmazza.rs (vidi README).
 
 import { useState } from 'react';
 import type { FormEvent } from 'react';
@@ -30,6 +29,7 @@ import type { SurveyQuestion } from '../i18n/types';
 import { BRAND } from '../theme';
 
 export const SURVEY_FORM_NAME = 'upitnik-za-roditelje';
+export const SURVEY_ENDPOINT = '/upitnik.php';
 export const AGE_FIELD = 'uzrast-deteta';
 export const LOCATION_FIELD = 'objekat';
 
@@ -75,23 +75,28 @@ export default function ParentSurvey() {
       return;
     }
 
-    const body = new URLSearchParams({ 'form-name': SURVEY_FORM_NAME });
-    body.append(AGE_FIELD, value(AGE_FIELD).trim());
-    body.append(LOCATION_FIELD, value(LOCATION_FIELD));
-    s.questions.forEach((q) => {
+    // U mejlu stoji tekst pitanja, ne naziv polja, da bi se lako citalo.
+    const odgovori = [
+      { pitanje: s.ageLabel, odgovor: value(AGE_FIELD).trim() },
+      { pitanje: s.locationLabel, odgovor: value(LOCATION_FIELD) },
+    ];
+    s.questions.forEach((q, index) => {
       const answer = answers[q.name];
-      body.append(q.name, Array.isArray(answer) ? answer.join('; ') : (answer || '').trim());
-      if (q.reasonLabel) {
-        body.append(reasonField(q), answer === s.no ? value(reasonField(q)).trim() : '');
+      odgovori.push({
+        pitanje: `${index + 1}. ${q.label}`,
+        odgovor: Array.isArray(answer) ? answer.join('; ') : (answer || '').trim(),
+      });
+      if (q.reasonLabel && answer === s.no) {
+        odgovori.push({ pitanje: q.reasonLabel, odgovor: value(reasonField(q)).trim() });
       }
     });
 
     setStatus('sending');
     try {
-      const response = await fetch('/', {
+      const response = await fetch(SURVEY_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ odgovori }),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       setStatus('sent');

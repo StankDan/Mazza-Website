@@ -18,7 +18,7 @@ import type { SxProps, Theme } from '@mui/material/styles';
 import { Link as RouterLink } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import type { PageKey } from '../routes';
-import { EMAIL, LOCATIONS, MOBILE_PHONES, SOCIAL_LINKS } from '../data/site';
+import { EMAILS, LOCATIONS, MOBILE_PHONES, SOCIAL_LINKS } from '../data/site';
 import { BRAND } from '../theme';
 import { AddressLink, ContactLine, EmailLink, PhoneLink } from './ContactLinks';
 import Logo from './Logo';
@@ -71,7 +71,7 @@ export default function Footer() {
         <Grid container spacing={{ xs: 4, md: 5 }}>
           {/* 1. kolona: logo, radno vreme, telefoni i e-mail */}
           <Grid item xs={12} md={5}>
-            <Logo alt={t.legalName} height={56} sx={{ mb: 2 }} />
+            <Logo alt={t.legalName} caption={t.logoCaption} height={56} sx={{ mb: 2 }} />
             <Typography sx={{ color: 'text.secondary', maxWidth: 340 }}>{t.tagline}</Typography>
 
             <Box sx={{ mt: 2 }}>
@@ -91,11 +91,16 @@ export default function Footer() {
             </Stack>
 
             <ColumnTitle sx={{ mt: 3 }}>{t.ui.emailLabel}</ColumnTitle>
-            <EmailLink
-              label={EMAIL.label}
-              href={EMAIL.href}
-              title={`${t.ui.sendEmail}: ${EMAIL.label}`}
-            />
+            <Stack>
+              {EMAILS.map((email) => (
+                <EmailLink
+                  key={email.href}
+                  label={email.label}
+                  href={email.href}
+                  title={`${t.ui.sendEmail}: ${email.label}`}
+                />
+              ))}
+            </Stack>
 
             <ColumnTitle sx={{ mt: 3 }}>{t.ui.followUs}</ColumnTitle>
             <Stack direction="row" spacing={1.5}>
@@ -152,7 +157,16 @@ export default function Footer() {
             <ColumnTitle>{t.ui.quickLinks}</ColumnTitle>
             <Stack spacing={0.75}>
               {QUICK_LINKS.map((key) => (
-                <Link key={key} component={RouterLink} to={path(key)} color="inherit">
+                <Link
+                  key={key}
+                  component={RouterLink}
+                  to={path(key)}
+                  sx={{
+                    color: 'inherit',
+                    textDecorationColor: 'currentColor',
+                    '&:hover': { color: 'primary.dark' },
+                  }}
+                >
                   {t.nav[key]}
                 </Link>
               ))}

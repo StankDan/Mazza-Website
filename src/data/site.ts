@@ -7,17 +7,16 @@ import type { PageKey } from '../routes';
  * Adresa sajta (ulazi u canonical oznake i strukturirane podatke). Moze da se
  * promeni bez diranja koda, preko REACT_APP_SITE_URL u netlify.toml.
  */
-export const SITE_URL = process.env.REACT_APP_SITE_URL || 'https://www.vrticmazza.rs';
+export const SITE_URL = process.env.REACT_APP_SITE_URL || 'https://vrticmazza.rs';
 
 /**
  * Da li sajt sme da se pojavljuje u pretrazivacima.
  *
- * Dok je `false`, svaka stranica salje oznaku "noindex, nofollow" i sajt se ne
- * pojavljuje u Google-u i ostalim pretrazivacima. Kada sajt bude spreman za
- * objavu, ovde upisati `true` i promeniti jos dva mesta (pise u README-u):
- * public/robots.txt i zaglavlje X-Robots-Tag u netlify.toml.
+ * Sa `true` svaka stranica salje "index, follow" i sajt je otvoren za Google,
+ * ostale pretrazivace i AI botove. Ako bi sajt ponovo trebalo sakriti, ovde
+ * upisati `false` i promeniti jos tri mesta (pise u README-u).
  */
-export const ALLOW_INDEXING = false;
+export const ALLOW_INDEXING = true;
 
 export const FOUNDED = 1990;
 
@@ -81,13 +80,15 @@ export const MOBILE_PHONES: ContactLinkData[] = [
   { label: '064/221-4590', href: 'tel:+381642214590' },
 ];
 
-/** Jedina zvanicna e-mail adresa ustanove. */
+/** Glavna e-mail adresa ustanove (ide u JSON-LD). */
 export const PRIMARY_EMAIL = 'mazza_nis@hotmail.com';
 
-export const EMAIL: ContactLinkData = {
-  label: PRIMARY_EMAIL,
-  href: `mailto:${PRIMARY_EMAIL}`,
-};
+/** Na ovu adresu stizu i odgovori iz upitnika (public/upitnik.php). */
+export const OFFICE_EMAIL = 'office@vrticmazza.rs';
+
+export const EMAILS: ContactLinkData[] = [PRIMARY_EMAIL, 'info@vrticmazza.rs', OFFICE_EMAIL].map(
+  (email) => ({ label: email, href: `mailto:${email}` }),
+);
 
 /** Drustvene mreze - koriste se u futeru i u JSON-LD (sameAs). */
 export const SOCIAL_LINKS = {
@@ -110,7 +111,7 @@ export interface DocumentFile {
 
 export const DOCUMENTS: DocumentFile[] = [
   { id: 'enrollmentForm', file: '/dokumenti/obrazac-prijave-za-upis.pdf' },
-  { id: 'admissionSheet', file: '/dokumenti/podaci-o-detetu-i-roditeljima.pdf' },
+  { id: 'admissionSheet', file: '/dokumenti/prijemni-list-vrticke-grupe.pdf' },
   { id: 'healthCertificate', file: '/dokumenti/zdravstvena-potvrda-za-prijem-deteta.pdf' },
 ];
 

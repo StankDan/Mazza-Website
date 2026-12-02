@@ -10,21 +10,11 @@
   NODE_VERSION = "22"
   # Adresa sajta ulazi u canonical oznake i sitemap.xml.
   # Dok se testira na *.netlify.app, ovde upisati tu adresu.
-  REACT_APP_SITE_URL = "https://www.vrticmazza.rs"
+  REACT_APP_SITE_URL = "https://vrticmazza.rs"
 
-# Sve adrese otvara React aplikacija (bez ovoga /kontakt vraca 404).
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
-# Sajt jos nije spreman za objavu: zabrana indeksiranja za sve pretrazivace.
-# Ovo zaglavlje pokriva i PDF-ove i slike, do kojih meta oznaka ne dopire.
-# Kada sajt bude spreman, obrisati ceo ovaj blok (vidi README).
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
+# Svaka stranica je unapred snimljena (scripts/prerender.js), npr. /kontakt
+# je kontakt.html - Netlify ih sam pronalazi, a za nepoznatu adresu vraca
+# 404.html sa pravom 404 greskom.
 
 # Fajlovi sa heshom u imenu se mogu kesirati zauvek.
 [[headers]]

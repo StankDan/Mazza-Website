@@ -106,9 +106,9 @@ export default function Header() {
             component={RouterLink}
             to={path('home')}
             aria-label={t.siteName}
-            sx={{ display: 'flex', alignItems: 'center', mr: 'auto', py: 1, flexShrink: 0 }}
+            sx={{ display: 'flex', alignItems: 'center', mr: 'auto', py: 1, flexShrink: 0, textDecoration: 'none' }}
           >
-            <Logo alt={t.legalName} height={{ xs: 38, md: 48 }} />
+            <Logo alt={t.legalName} caption={t.logoCaption} height={{ xs: 34, md: 44 }} />
           </Box>
 
           <Stack

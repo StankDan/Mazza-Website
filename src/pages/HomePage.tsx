@@ -20,6 +20,12 @@ import LocationCover from '../components/LocationCover';
 import Seo from '../components/Seo';
 import { AddressLink, PhoneLink } from '../components/ContactLinks';
 
+// Koja fotografija vrtica (redni broj, od 1) ide na karticu na pocetnoj
+// strani. Za vrtice koji nisu navedeni prikazuje se prva fotografija.
+const HOME_COVER_PHOTO: Record<string, number> = {
+  'mazza-1': 4,
+};
+
 export default function HomePage() {
   const { t, path } = useI18n();
   const years = new Date().getFullYear() - FOUNDED;
@@ -131,12 +137,19 @@ export default function HomePage() {
         <Container>
           <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
             <Grid item xs={12} md={6}>
-              <LocationCover
-                locationId="mazza-1"
-                name={t.siteName}
-                ratio="4 / 3"
-                rounded={24}
-                placeholderVariant="yard"
+              <Box
+                component="img"
+                src="/images/galerija/galerija-037-mala.jpg"
+                alt={`${t.ui.photoAlt} ${t.siteName}`}
+                loading="lazy"
+                sx={{
+                  width: '100%',
+                  aspectRatio: '4 / 3',
+                  objectFit: 'cover',
+                  objectPosition: 'center 65%',
+                  display: 'block',
+                  borderRadius: '24px',
+                }}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -211,7 +224,11 @@ export default function HomePage() {
               <Grid item xs={12} md={4} key={location.id}>
                 <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
                   <Box sx={{ p: 2, pb: 0 }}>
-                    <LocationCover locationId={location.id} name={location.name} />
+                    <LocationCover
+                      locationId={location.id}
+                      name={location.name}
+                      photoIndex={HOME_COVER_PHOTO[location.id]}
+                    />
                   </Box>
                   <CardContent sx={{ p: 3, flexGrow: 1 }}>
                     <Typography variant="h4" component="h3" sx={{ color: BRAND.orangeDark }}>

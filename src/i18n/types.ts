@@ -153,6 +153,8 @@ export interface UiContent {
 export interface Content {
   siteName: string;
   legalName: string;
+  /** Natpis ispod logotipa (zaglavlje i podnozje, ne i uvodni ekran). */
+  logoCaption: string;
   tagline: string;
   splashFounded: string;
   nav: Record<PageKey, string>;

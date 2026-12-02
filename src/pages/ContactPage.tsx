@@ -11,7 +11,7 @@ import Typography from '@mui/material/Typography';
 import CallRoundedIcon from '@mui/icons-material/CallRounded';
 import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded';
 import { useI18n } from '../i18n';
-import { EMAIL, LOCATIONS, MOBILE_PHONES, mapsHref } from '../data/site';
+import { EMAILS, LOCATIONS, MOBILE_PHONES, mapsHref } from '../data/site';
 import ContentPage from '../components/ContentPage';
 import { AddressLink, ContactLine, EmailLink, PhoneLink } from '../components/ContactLinks';
 import { BRAND } from '../theme';
@@ -92,11 +92,14 @@ export default function ContactPage() {
               <Typography variant="h4" component="h2" sx={{ mb: 1.5 }}>
                 {t.ui.emailLabel}
               </Typography>
-              <EmailLink
-                label={EMAIL.label}
-                href={EMAIL.href}
-                title={`${t.ui.sendEmail}: ${EMAIL.label}`}
-              />
+              {EMAILS.map((email) => (
+                <EmailLink
+                  key={email.href}
+                  label={email.label}
+                  href={email.href}
+                  title={`${t.ui.sendEmail}: ${email.label}`}
+                />
+              ))}
             </CardContent>
           </Card>
         </Grid>

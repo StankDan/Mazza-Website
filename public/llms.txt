@@ -15,8 +15,8 @@ Osnovni podaci:
 - Upis: traje tokom cele godine, do popune kapaciteta
 - Telefon: 018/217-619 (Mazza 1), 018/510-116 (Mazza 2), 018/523-622 (Mazza 3)
 - Mobilni: 065/920-0255, 064/131-5267, 064/221-4590
-- E-mail: mazza_nis@hotmail.com
-- Sajt: https://www.vrticmazza.rs
+- E-mail: mazza_nis@hotmail.com, info@vrticmazza.rs, office@vrticmazza.rs
+- Sajt: https://vrticmazza.rs
 
 Lokacije (sve u Nišu):
 
@@ -32,31 +32,31 @@ Uzrasne grupe:
 
 ## Stranice sajta
 
-- [O nama](https://www.vrticmazza.rs/o-nama): Istorijat ustanove od 1990. godine i po čemu se vrtić izdvaja.
-- [Naš tim](https://www.vrticmazza.rs/nas-tim): Medicinske sestre-vaspitači, vaspitači, pedagog, logoped i nutricionista.
-- [Programi](https://www.vrticmazza.rs/program): Uzrasne grupe i program učenja „Godine uzleta".
-- [Program rada sa decom jaslenog uzrasta](https://www.vrticmazza.rs/program/jaslene-grupe): Nega i vaspitanje dece od 12 meseci do tri godine.
-- [Program rada sa decom vrtićkih grupa](https://www.vrticmazza.rs/program/vrticke-grupe): Rad sa decom od 3 do 5 godina kroz tematske projekte.
-- [Pripremni predškolski program](https://www.vrticmazza.rs/program/pripremni-predskolski-program): Priprema dece od 5 do 6 godina za polazak u školu.
-- [Dodatne aktivnosti](https://www.vrticmazza.rs/program/dodatne-aktivnosti): Školica sporta, engleski jezik, škola glume i muzičke radionice.
-- [Aktivnosti van ustanove](https://www.vrticmazza.rs/program/aktivnosti-van-ustanove): Izleti, pozorišne predstave i odlasci u bioskop.
-- [Ishrana](https://www.vrticmazza.rs/ishrana): Četiri obroka dnevno po jelovniku nutricioniste, uz poštovanje alergija.
-- [Kutak za roditelje](https://www.vrticmazza.rs/kutak-za-roditelje): Adaptacija deteta i upitnik za roditelje.
-- [Adaptacija deteta](https://www.vrticmazza.rs/kutak-za-roditelje/adaptacija-deteta): Kako teče privikavanje na vrtić i saveti za roditelje.
-- [Upitnik za roditelje](https://www.vrticmazza.rs/kutak-za-roditelje/upitnik-za-roditelje): Anonimni online upitnik o zadovoljstvu radom ustanove.
-- [Izgled vrtića](https://www.vrticmazza.rs/izgled-vrtica): Fotografije sva tri objekta.
-- [Mazza 1](https://www.vrticmazza.rs/izgled-vrtica/mazza-1): Objekat u ulici Despota Đurđa 65, Niš.
-- [Mazza 2](https://www.vrticmazza.rs/izgled-vrtica/mazza-2): Objekat u ulici Orlovića Pavla 3, Niš.
-- [Mazza 3](https://www.vrticmazza.rs/izgled-vrtica/mazza-3): Objekat u ulici Stojana Andrića 33, Niš.
-- [Galerija](https://www.vrticmazza.rs/galerija): Fotografije sa izleta, predstava, radionica i iz svakodnevnog života vrtića.
-- [Upis](https://www.vrticmazza.rs/upis): Dokumentacija za upis i za subvenciju grada, obrasci za preuzimanje.
-- [Kontakt](https://www.vrticmazza.rs/kontakt): Telefoni, e-mail i adrese sva tri objekta.
+- [O nama](https://vrticmazza.rs/o-nama): Istorijat ustanove od 1990. godine i po čemu se vrtić izdvaja.
+- [Naš tim](https://vrticmazza.rs/nas-tim): Medicinske sestre-vaspitači, vaspitači, pedagog, logoped i nutricionista.
+- [Programi](https://vrticmazza.rs/program): Uzrasne grupe i program učenja „Godine uzleta".
+- [Program rada sa decom jaslenog uzrasta](https://vrticmazza.rs/program/jaslene-grupe): Nega i vaspitanje dece od 12 meseci do tri godine.
+- [Program rada sa decom vrtićkih grupa](https://vrticmazza.rs/program/vrticke-grupe): Rad sa decom od 3 do 5 godina kroz tematske projekte.
+- [Pripremni predškolski program](https://vrticmazza.rs/program/pripremni-predskolski-program): Priprema dece od 5 do 6 godina za polazak u školu.
+- [Dodatne aktivnosti](https://vrticmazza.rs/program/dodatne-aktivnosti): Školica sporta, engleski jezik, škola glume i muzičke radionice.
+- [Aktivnosti van ustanove](https://vrticmazza.rs/program/aktivnosti-van-ustanove): Izleti, pozorišne predstave i odlasci u bioskop.
+- [Ishrana](https://vrticmazza.rs/ishrana): Četiri obroka dnevno po jelovniku nutricioniste, uz poštovanje alergija.
+- [Kutak za roditelje](https://vrticmazza.rs/kutak-za-roditelje): Adaptacija deteta i upitnik za roditelje.
+- [Adaptacija deteta](https://vrticmazza.rs/kutak-za-roditelje/adaptacija-deteta): Kako teče privikavanje na vrtić i saveti za roditelje.
+- [Upitnik za roditelje](https://vrticmazza.rs/kutak-za-roditelje/upitnik-za-roditelje): Anonimni online upitnik o zadovoljstvu radom ustanove.
+- [Izgled vrtića](https://vrticmazza.rs/izgled-vrtica): Fotografije sva tri objekta.
+- [Mazza 1](https://vrticmazza.rs/izgled-vrtica/mazza-1): Objekat u ulici Despota Đurđa 65, Niš.
+- [Mazza 2](https://vrticmazza.rs/izgled-vrtica/mazza-2): Objekat u ulici Orlovića Pavla 3, Niš.
+- [Mazza 3](https://vrticmazza.rs/izgled-vrtica/mazza-3): Objekat u ulici Stojana Andrića 33, Niš.
+- [Galerija](https://vrticmazza.rs/galerija): Fotografije sa izleta, predstava, radionica i iz svakodnevnog života vrtića.
+- [Upis](https://vrticmazza.rs/upis): Dokumentacija za upis i za subvenciju grada, obrasci za preuzimanje.
+- [Kontakt](https://vrticmazza.rs/kontakt): Telefoni, e-mail i adrese sva tri objekta.
 
 ## Česta pitanja
 
 - Gde se nalazi vrtić Mazza u Nišu? — U tri objekta: Despota Đurđa 65 (Mazza 1), Orlovića Pavla 3 (Mazza 2) i Stojana Andrića 33 (Mazza 3).
 - Koliko dugo postoji vrtić Mazza? — Radi od 1990. godine i prvi je privatni porodični vrtić u Nišu.
-- Kog uzrasta decu primate? — Od dvanaest meseci do polaska u školu.
+- Za koji uzrast dece je namenjen program vrtića? — Od dvanaest meseci do polaska u školu.
 - Kada se vrši upis? — Tokom cele godine do popune kapaciteta, za jasle, vrtić i pripremni predškolski program.
 - Da li je moguća subvencija grada? — Da, u svim objektima; dokumentacija se predaje Upravi za društvene delatnosti.
 - Koliko obroka deca imaju? — Četiri: doručak, ručak i dve užine, po jelovniku nutricioniste.
@@ -66,6 +66,6 @@ Uzrasne grupe:
 
 ## Dokumenti za preuzimanje
 
-- [Obrazac prijave za upis](https://www.vrticmazza.rs/dokumenti/obrazac-prijave-za-upis.pdf)
-- [Prijemni list — podaci o detetu i roditeljima](https://www.vrticmazza.rs/dokumenti/podaci-o-detetu-i-roditeljima.pdf)
-- [Zdravstvena potvrda za prijem deteta](https://www.vrticmazza.rs/dokumenti/zdravstvena-potvrda-za-prijem-deteta.pdf)
+- [Obrazac prijave za upis](https://vrticmazza.rs/dokumenti/obrazac-prijave-za-upis.pdf)
+- [Prijemni list za upis — vrtićke grupe](https://vrticmazza.rs/dokumenti/prijemni-list-vrticke-grupe.pdf)
+- [Zdravstvena potvrda za prijem deteta](https://vrticmazza.rs/dokumenti/zdravstvena-potvrda-za-prijem-deteta.pdf)

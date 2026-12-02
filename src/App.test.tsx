@@ -6,8 +6,8 @@ import { createRoot } from 'react-dom/client';
 import type { Root } from 'react-dom/client';
 import App from './App';
 import { SPLASH_VISIBLE_MS } from './components/SplashScreen';
-import { AGE_FIELD, LOCATION_FIELD, SURVEY_FORM_NAME, reasonField } from './components/ParentSurvey';
-import { content } from './i18n';
+import { SURVEY_ENDPOINT } from './components/ParentSurvey';
+import { OFFICE_EMAIL } from './data/site';
 
 let container: HTMLDivElement;
 let root: Root;
@@ -100,6 +100,8 @@ test('podnozje odmah prikazuje mobilne telefone i e-mail', () => {
   expect(footer.querySelector('a[href="tel:+381641315267"]')).not.toBeNull();
   expect(footer.querySelector('a[href="tel:+381642214590"]')).not.toBeNull();
   expect(footer.querySelector('a[href="mailto:mazza_nis@hotmail.com"]')).not.toBeNull();
+  expect(footer.querySelector('a[href="mailto:info@vrticmazza.rs"]')).not.toBeNull();
+  expect(footer.querySelector('a[href="mailto:office@vrticmazza.rs"]')).not.toBeNull();
   unmount();
 });
 
@@ -128,18 +130,11 @@ test('upitnik za roditelje se popunjava na sajtu', () => {
   unmount();
 });
 
-test('skrivena Netlify forma ima sva polja upitnika', () => {
+test('upitnik se salje PHP skriptu koja salje mejl na office adresu', () => {
   // eslint-disable-next-line global-require
   const fs = require('fs');
   // eslint-disable-next-line global-require
   const path = require('path');
-  const html: string = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
-  const names = [AGE_FIELD, LOCATION_FIELD];
-  content.survey.questions.forEach((q) => {
-    names.push(q.name);
-    if (q.reasonLabel) names.push(reasonField(q));
-  });
-
-  names.forEach((name) => expect(html).toContain(`name="${name}"`));
-  expect(html).toContain(`form name="${SURVEY_FORM_NAME}" data-netlify="true"`);
+  const php: string = fs.readFileSync(path.join(__dirname, '..', 'public', SURVEY_ENDPOINT), 'utf8');
+  expect(php).toContain(`const TO = '${OFFICE_EMAIL}';`);
 });

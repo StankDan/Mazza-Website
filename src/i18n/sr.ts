@@ -6,6 +6,7 @@ import type { Content } from "./types";
 const sr: Content = {
   siteName: "Vrtić Mazza",
   legalName: "Predškolska ustanova „Mazza“",
+  logoCaption: "Predškolska ustanova",
   tagline: "Prvi privatni porodični vrtić u Nišu",
   splashFounded: "Osnovano 1990.",
 
@@ -88,7 +89,7 @@ const sr: Content = {
     heroBadge: "Osnovano 1990.",
     heroTitle: "Vrtić u kome se deca osećaju kao kod kuće",
     heroSubtitle:
-      "Predškolska ustanova „Mazza“ je prvi privatni porodični vrtić u Nišu. Već više od tri decenije čuvamo toplinu porodičnog doma, uz stručan vaspitni rad, jasle, vrtićke grupe i pripremni predškolski program na tri lokacije u gradu.",
+      "Predškolska ustanova „Mazza“ je prvi privatni porodični vrtić u Nišu i verifikovana predškolska ustanova. Već više od tri decenije čuvamo toplinu porodičnog doma, uz stručan vaspitni rad, jasle, vrtićke grupe i pripremni predškolski program na tri lokacije u gradu.",
     heroCtaPrimary: "Upišite dete",
     heroCtaSecondary: "Pogledajte program",
     statsFounded: "godina tradicije",
@@ -110,7 +111,7 @@ const sr: Content = {
       },
       {
         title: "Program „Godine uzleta“",
-        text: "Učenje kroz tematske projekte koji polaze od interesovanja dece i razvijaju samostalnost, radoznalost i kreativnost.",
+        text: "Učenje kroz tematske projekte koji polaze od interesovanja dece i razvijaju samostalnost, radoznalost i kreativnost. Mazza je verifikovana predškolska ustanova i radi po važećim propisima i programima.",
       },
       {
         title: "Zdrava ishrana",
@@ -273,7 +274,7 @@ const sr: Content = {
 
   documents: {
     enrollmentForm: "Obrazac prijave za upis",
-    admissionSheet: "Prijemni list - podaci o detetu i roditeljima",
+    admissionSheet: "Prijemni list za upis - vrtićke grupe",
     healthCertificate:
       "Zdravstvena potvrda za prijem deteta (bris grla i nosa)",
   },
@@ -296,7 +297,7 @@ const sr: Content = {
             "Vrtić radi od 1990. godine i prvi je privatni porodični vrtić u Nišu, sa tradicijom koja traje do danas.",
         },
         {
-          question: "Kog uzrasta decu primate?",
+          question: "Za koji uzrast dece je namenjen program vrtića?",
           answer:
             "Primamo decu od 12 meseci do polaska u školu - jaslene grupe, vrtićke grupe i pripremnu predškolsku grupu.",
         },
@@ -326,6 +327,7 @@ const sr: Content = {
         {
           heading: "Šta nas izdvaja",
           bullets: [
+            "Verifikovana predškolska ustanova",
             "Male vaspitne grupe u kojima svako dete ima svoje mesto",
             "Visoko kvalifikovani vaspitači i medicinske sestre-vaspitači",
             "Stručni saradnici: pedagog, logoped i nutricionista",
@@ -383,6 +385,11 @@ const sr: Content = {
           question: "Da li vrtić ima logopeda?",
           answer:
             "Da. U timu stručnih saradnika su pedagog i logoped, a logoped kroz radionice pomaže deci sa govornim smetnjama.",
+        },
+        {
+          question: "Da li vrtić ima pedagoga?",
+          answer:
+            "Da. Pedagog je deo tima stručnih saradnika i prati ostvarivanje plana i programa i način rada vaspitača sa decom.",
         },
       ],
     },
@@ -738,7 +745,7 @@ const sr: Content = {
         {
           heading: "Ostala dokumentacija",
           bullets: [
-            "Prijemni list - podaci o detetu i roditeljima",
+            "Prijemni list za upis - vrtićke grupe",
             "Obaveštenje o prikupljanju i obradi podataka o ličnosti",
             "Ugovor sa predškolskom ustanovom",
             "Saglasnost",
@@ -768,7 +775,7 @@ const sr: Content = {
       title: "Kontakt",
       metaTitle: "Kontakt | Vrtić Mazza Niš - tri lokacije i telefoni",
       metaDescription:
-        "Kontakt vrtića Mazza u Nišu: telefoni 018/217-619, 018/510-116 i 018/523-622, e-mail mazza_nis@hotmail.com i adrese sva tri objekta.",
+        "Kontakt vrtića Mazza u Nišu: telefoni 018/217-619, 018/510-116 i 018/523-622, e-mail mazza_nis@hotmail.com, info@vrticmazza.rs i office@vrticmazza.rs i adrese sva tri objekta.",
       lead: "Pozovite nas - rado ćemo Vam odgovoriti na sva pitanja i pokazati vrtić.",
       faq: [
         {
